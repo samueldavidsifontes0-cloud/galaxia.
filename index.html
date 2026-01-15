@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Galaxia</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #000428, #004e92);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Logo */
+h1 {
+    margin-top: 120px;
+    font-size: 64px;
+    letter-spacing: 3px;
+}
+
+/* Barra */
+#buscador {
+    margin-top: 30px;
+    display: flex;
+    width: 80%;
+    max-width: 600px;
+}
+
+#buscador input {
+    flex: 1;
+    padding: 14px 18px;
+    font-size: 18px;
+    border-radius: 30px 0 0 30px;
+    border: none;
+    outline: none;
+}
+
+#buscador button {
+    padding: 14px 24px;
+    font-size: 18px;
+    border: none;
+    border-radius: 0 30px 30px 0;
+    background-color: #61dafb;
+    color: black;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#buscador button:hover {
+    background-color: #21a1f1;
+}
+
+p {
+    margin-top: 20px;
+    opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Galaxia</h1>
+
+<div id="buscador">
+    <input type="text" id="texto" placeholder="Buscar o escribir una URL">
+    <button onclick="ir()">Ir</button>
+</div>
+
+<p>Galaxia · Usa DuckDuckGo</p>
+
+<script>
+function ir() {
+    let texto = document.getElementById("texto").value.trim();
+    if (!texto) return;
+
+    // Detectar si parece una URL
+    let esURL = texto.includes(".") && !texto.includes(" ");
+
+    if (esURL) {
+        if (!texto.startsWith("http://") && !texto.startsWith("https://")) {
+            texto = "https://" + texto;
+        }
+        window.location.href = texto;
+    } else {
+        window.location.href =
+            "https://duckduckgo.com/?q=" + encodeURIComponent(texto);
+    }
+}
+</script>
+
+</body>
+</html>
